@@ -1,0 +1,209 @@
+# ============================================================
+#  Andfree OS — Package Manifest
+#  Defines every package included in the base image.
+#  Edit this file to add/remove packages before building.
+#  Run: sudo bash build.sh to rebuild the ISO.
+# ============================================================
+
+# ── Format ───────────────────────────────────────────────────
+# Lines starting with # are comments.
+# Lines starting with ! are EXCLUDED (removed from base).
+# All other lines are package names (one per line).
+# Groups are separated by section headers.
+
+
+# ════════════════════════════════════════════════════════════
+#  CORE SYSTEM
+# ════════════════════════════════════════════════════════════
+
+# Kernel
+linux-image-generic
+linux-headers-generic
+initramfs-tools
+live-boot
+systemd
+systemd-sysv
+dbus
+
+# Base utilities
+bash
+bash-completion
+coreutils
+util-linux
+procps
+grep
+sed
+gawk
+findutils
+diffutils
+tar
+gzip
+bzip2
+xz-utils
+zip
+unzip
+file
+less
+nano
+vim-tiny
+curl
+wget
+git
+rsync
+openssh-client
+ca-certificates
+gnupg
+apt-transport-https
+software-properties-common
+
+# Hardware support
+usbutils
+pciutils
+lshw
+dmidecode
+hdparm
+smartmontools
+nvme-cli
+firmware-linux-free
+!firmware-linux-nonfree      # non-free, excluded by default
+
+# Network
+network-manager
+network-manager-gnome
+wireless-tools
+wpasupplicant
+net-tools
+iputils-ping
+dnsutils
+nmap
+
+# Audio
+pulseaudio
+pulseaudio-utils
+pavucontrol
+alsa-utils
+
+# Bluetooth
+bluetooth
+bluez
+bluez-tools
+gnome-bluetooth-3.0
+
+# Printing
+cups
+cups-filters
+printer-driver-gutenprint
+
+# Fonts
+fonts-ubuntu
+fonts-noto
+fonts-noto-color-emoji
+fonts-liberation
+
+
+# ════════════════════════════════════════════════════════════
+#  DESKTOP ENVIRONMENT (GNOME)
+# ════════════════════════════════════════════════════════════
+
+gnome-shell
+gnome-shell-extensions
+gnome-terminal
+gnome-control-center
+gnome-tweaks
+gnome-software
+gnome-software-plugin-flatpak
+gnome-system-monitor
+gnome-disk-utility
+gnome-calculator
+gnome-calendar
+gnome-weather
+gnome-clocks
+gnome-screenshot
+gnome-backgrounds
+nautilus
+gdm3
+gedit
+evince
+eog
+file-roller
+baobab
+gvfs
+gvfs-backends
+xdg-utils
+xdg-user-dirs
+
+
+# ════════════════════════════════════════════════════════════
+#  ANDROID / APK SUPPORT (WAYDROID)
+# ════════════════════════════════════════════════════════════
+
+# Waydroid (provides full Android container)
+waydroid
+
+# ADB & Fastboot for advanced APK management
+adb
+android-tools-fastboot
+
+# Required kernel modules for Waydroid
+# (binder_linux, ashmem_linux loaded via /etc/modules)
+
+
+# ════════════════════════════════════════════════════════════
+#  APPLICATIONS
+# ════════════════════════════════════════════════════════════
+
+# Web browser
+firefox
+
+# Media player
+vlc
+
+# Image editor
+gimp
+
+# Office suite (lightweight)
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+
+# Text editor (advanced)
+gedit
+gedit-plugins
+
+# Archive manager
+file-roller
+
+# Download manager
+transmission-gtk
+
+# Flatpak support (for additional apps)
+flatpak
+gnome-software-plugin-flatpak
+
+
+# ════════════════════════════════════════════════════════════
+#  DEVELOPMENT TOOLS (optional, comment out to save space)
+# ════════════════════════════════════════════════════════════
+
+# python3
+# python3-pip
+# python3-venv
+# build-essential
+# gcc
+# g++
+# make
+# cmake
+# nodejs
+# npm
+# code                   # VS Code (needs Microsoft repo)
+
+
+# ════════════════════════════════════════════════════════════
+#  EXPLICITLY EXCLUDED PACKAGES
+# ════════════════════════════════════════════════════════════
+
+!snapd                   # Snap removed — use Flatpak instead
+!ubuntu-advantage-tools  # No telemetry/UA
+!apport                  # No crash reporting
+!whoopsie                # No error reporting to Canonical
+!popularity-contest      # No usage tracking
